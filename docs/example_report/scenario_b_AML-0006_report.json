@@ -1,0 +1,720 @@
+{
+  "report_type": "AML alert investigation report (draft)",
+  "disclaimer": "Draft for human review. Not a suspicious activity report and not filed with any authority. Indicators are signals for review and do not establish wrongdoing. Demonstration with synthetic data.",
+  "generated_at": "2026-12-25T00:38:12+00:00",
+  "alert": {
+    "id": "AML-0006",
+    "pattern": "Potential smurfing",
+    "status": "Information requested",
+    "amount_eur": 101037.56,
+    "window_start": "2026-11-21T18:31:43",
+    "window_end": "2026-11-26T10:42:00",
+    "evidence_status": "Sufficient for review",
+    "config_version": 1,
+    "created_at": "2026-12-25T00:38:11+00:00",
+    "updated_at": "2026-12-25T00:38:12+00:00"
+  },
+  "customer": {
+    "customer_id": "C-1002",
+    "name": "Northstar Imports Ltd",
+    "customer_type": "Company",
+    "segment": "Small business",
+    "country": "GB",
+    "activity": "Import and export of homeware",
+    "source_of_funds": "Business revenue",
+    "expected_monthly_volume_eur": 16000.0,
+    "expected_countries": "GB;DE;IT",
+    "kyc_last_review": "2025-11-04"
+  },
+  "risk_score": {
+    "value": 100,
+    "category": "High",
+    "contributions": [
+      {
+        "code": "structuring",
+        "kind": "deterministic_rule",
+        "name": "Potential smurfing",
+        "max_points": 40.0,
+        "severity": 0.9,
+        "points": 36.0,
+        "capped": false
+      },
+      {
+        "code": "rapid_movement",
+        "kind": "deterministic_rule",
+        "name": "Rapid movement of funds",
+        "max_points": 25.0,
+        "severity": 0.9,
+        "points": 22.5,
+        "capped": false
+      },
+      {
+        "code": "profile_mismatch",
+        "kind": "deterministic_rule",
+        "name": "Activity inconsistent with the customer profile",
+        "max_points": 20.0,
+        "severity": 0.775,
+        "points": 15.5,
+        "capped": false
+      },
+      {
+        "code": "cross_border",
+        "kind": "deterministic_rule",
+        "name": "Unusual cross-border activity",
+        "max_points": 15.0,
+        "severity": 1.0,
+        "points": 15.0,
+        "capped": false
+      },
+      {
+        "code": "frequency",
+        "kind": "deterministic_rule",
+        "name": "Unusual transaction frequency",
+        "max_points": 10.0,
+        "severity": 0.767,
+        "points": 7.7,
+        "capped": false
+      },
+      {
+        "code": "weekly_volume_outlier",
+        "kind": "statistical_indicator",
+        "name": "Weekly volume far from the customer's own history",
+        "max_points": 8.0,
+        "severity": 1.0,
+        "points": 7.5,
+        "capped": true
+      },
+      {
+        "code": "amount_outlier",
+        "kind": "statistical_indicator",
+        "name": "Amount far from the customer's own history",
+        "max_points": 8.0,
+        "severity": 1.0,
+        "points": 7.5,
+        "capped": true
+      }
+    ],
+    "subtotal": 111.7,
+    "explanation": "7 indicator(s) add up to 111.7 points, limited to 100. Largest contribution(s): potential smurfing (36), rapid movement of funds (22.5), activity inconsistent with the customer profile (15.5). High risk: High starts at 70, Medium at 35. Statistical indicators were limited to 15 points in total.",
+    "note": "Illustrative weighted score, not a probability: it has not been statistically calibrated or validated.",
+    "bands": {
+      "high_from": 70,
+      "medium_from": 35
+    }
+  },
+  "indicators": [
+    {
+      "code": "frequency",
+      "kind": "deterministic_rule",
+      "name": "Unusual transaction frequency",
+      "finding": "17 transactions in the period, against a usual 1.8 per 7 days.",
+      "observed": {
+        "transactions": 17,
+        "usual_count": 1.8
+      },
+      "threshold": {
+        "window_days": 7,
+        "min_transactions": 12,
+        "min_multiple_of_usual": 3.0
+      },
+      "severity": 0.767,
+      "txn_ids": [
+        "TXN-003000",
+        "TXN-003013",
+        "TXN-003037",
+        "TXN-003038",
+        "TXN-003039",
+        "TXN-003040",
+        "TXN-003041",
+        "TXN-003047",
+        "TXN-003053",
+        "TXN-003055",
+        "TXN-003059",
+        "TXN-003062",
+        "TXN-003064",
+        "TXN-003065",
+        "TXN-003066",
+        "TXN-003067",
+        "TXN-003070"
+      ],
+      "start": "2026-11-21T18:31:43",
+      "end": "2026-11-26T10:42:00"
+    },
+    {
+      "code": "weekly_volume_outlier",
+      "kind": "statistical_indicator",
+      "name": "Weekly volume far from the customer's own history",
+      "finding": "EUR 98,171 in the week of 2026-11-23, against a median active week of EUR 5,250 (robust z-score 10.2).",
+      "observed": {
+        "week_eur": 98171.31,
+        "median_week_eur": 5250.28,
+        "robust_z": 10.2
+      },
+      "threshold": {
+        "robust_z": 5.0,
+        "min_weeks": 12
+      },
+      "severity": 1.0,
+      "txn_ids": [
+        "TXN-003013",
+        "TXN-003037",
+        "TXN-003038",
+        "TXN-003039",
+        "TXN-003040",
+        "TXN-003041",
+        "TXN-003047",
+        "TXN-003053",
+        "TXN-003055",
+        "TXN-003059",
+        "TXN-003062",
+        "TXN-003064",
+        "TXN-003065",
+        "TXN-003066",
+        "TXN-003067",
+        "TXN-003070"
+      ],
+      "start": "2026-11-23T08:49:51",
+      "end": "2026-11-26T10:42:00"
+    },
+    {
+      "code": "structuring",
+      "kind": "deterministic_rule",
+      "name": "Potential smurfing",
+      "finding": "14 incoming transactions of similar size with 14 different counterparties, for a total of EUR 48,750. Each one is below the illustrative review threshold.",
+      "observed": {
+        "transactions": 14,
+        "counterparties": 14,
+        "total_eur": 48750.0,
+        "smallest_eur": 3215.0,
+        "largest_eur": 3580.0
+      },
+      "threshold": {
+        "window_hours": 48,
+        "review_threshold_eur": 10000.0,
+        "min_transactions": 8,
+        "min_counterparties": 5
+      },
+      "severity": 0.9,
+      "txn_ids": [
+        "TXN-003037",
+        "TXN-003038",
+        "TXN-003039",
+        "TXN-003040",
+        "TXN-003041",
+        "TXN-003047",
+        "TXN-003053",
+        "TXN-003055",
+        "TXN-003059",
+        "TXN-003062",
+        "TXN-003064",
+        "TXN-003065",
+        "TXN-003066",
+        "TXN-003067"
+      ],
+      "start": "2026-11-24T21:10:00",
+      "end": "2026-11-26T03:29:00"
+    },
+    {
+      "code": "profile_mismatch",
+      "kind": "deterministic_rule",
+      "name": "Activity inconsistent with the customer profile",
+      "finding": "Up to EUR 60,040 moved in 30 days, against a declared monthly volume of EUR 16,000 (3.8 times).",
+      "observed": {
+        "volume_eur": 60039.81,
+        "declared_monthly_eur": 16000.0,
+        "multiple_of_declared": 3.8
+      },
+      "threshold": {
+        "window_days": 30,
+        "min_multiple": 2.0
+      },
+      "severity": 0.775,
+      "txn_ids": [
+        "TXN-003037",
+        "TXN-003038",
+        "TXN-003040",
+        "TXN-003041",
+        "TXN-003053",
+        "TXN-003055",
+        "TXN-003059",
+        "TXN-003062",
+        "TXN-003064",
+        "TXN-003065",
+        "TXN-003070"
+      ],
+      "start": "2026-11-24T21:10:00",
+      "end": "2026-11-26T10:42:00"
+    },
+    {
+      "code": "rapid_movement",
+      "kind": "deterministic_rule",
+      "name": "Rapid movement of funds",
+      "finding": "EUR 48,750 received and EUR 46,900 sent on shortly afterwards (96% of the inflow).",
+      "observed": {
+        "inflow_eur": 48750.0,
+        "outflow_eur": 46900.0,
+        "share_sent_on_percent": 96
+      },
+      "threshold": {
+        "window_hours": 48,
+        "min_inflow_eur": 15000.0,
+        "min_share_percent": 80
+      },
+      "severity": 0.9,
+      "txn_ids": [
+        "TXN-003037",
+        "TXN-003038",
+        "TXN-003039",
+        "TXN-003040",
+        "TXN-003041",
+        "TXN-003047",
+        "TXN-003053",
+        "TXN-003055",
+        "TXN-003059",
+        "TXN-003062",
+        "TXN-003064",
+        "TXN-003065",
+        "TXN-003066",
+        "TXN-003067",
+        "TXN-003070"
+      ],
+      "start": "2026-11-24T21:10:00",
+      "end": "2026-11-26T10:42:00"
+    },
+    {
+      "code": "amount_outlier",
+      "kind": "statistical_indicator",
+      "name": "Amount far from the customer's own history",
+      "finding": "EUR 46,900 outgoing, against a median of EUR 2,392 in earlier outgoing transactions (robust z-score 11.4).",
+      "observed": {
+        "amount_eur": 46900.0,
+        "median_eur": 2391.8,
+        "robust_z": 11.4
+      },
+      "threshold": {
+        "robust_z": 4.5,
+        "min_history": 15
+      },
+      "severity": 1.0,
+      "txn_ids": [
+        "TXN-003070"
+      ],
+      "start": "2026-11-26T10:42:00",
+      "end": "2026-11-26T10:42:00"
+    },
+    {
+      "code": "cross_border",
+      "kind": "deterministic_rule",
+      "name": "Unusual cross-border activity",
+      "finding": "1 cross-border transaction(s) with AE for a total of EUR 46,900: not among the countries declared in the profile.",
+      "observed": {
+        "transactions": 1,
+        "countries": [
+          "AE"
+        ],
+        "total_eur": 46900.0,
+        "declared_countries": [
+          "DE",
+          "GB",
+          "IT"
+        ]
+      },
+      "threshold": {
+        "min_amount_eur": 5000.0,
+        "new_country_days": 30
+      },
+      "severity": 1.0,
+      "txn_ids": [
+        "TXN-003070"
+      ],
+      "start": "2026-11-26T10:42:00",
+      "end": "2026-11-26T10:42:00"
+    }
+  ],
+  "missing_information": [],
+  "human_escalation_recommended": [],
+  "interpretation": {
+    "origin": "AI-generated",
+    "provider": "anthropic",
+    "model": "claude-opus-5-6 (recorded answer)",
+    "created_at": "2026-12-25T00:38:12+00:00",
+    "validation": "passed",
+    "policy_changes": [],
+    "evidence_sha256": "85fd3a2dd1beb6e69ca258a38ccdf95eb02d43a253f8ecbd363f9fdef276fd14",
+    "evidence_file_intact": true,
+    "output": {
+      "summary": "Between 2026-11-24 and 2026-11-26, the customer received 14 domestic transfers of similar size, EUR 48,750 in total, from 14 different counterparties. On 2026-11-26, EUR 46,900 was sent to a beneficiary in AE, a country that is not declared in the profile. An invoice for the same amount is attached, but it has not been verified and says that no delivery note is attached. It does not explain where the 14 incoming payments came from.",
+      "why_generated": [
+        {
+          "statement": "Deterministic rule: 14 incoming transactions between EUR 3,215 and EUR 3,580 arrived within the 48-hour window, each below the illustrative review threshold of EUR 10,000.",
+          "evidence_refs": [
+            "IND-3"
+          ]
+        },
+        {
+          "statement": "Deterministic rule: EUR 46,900 left the account shortly after EUR 48,750 came in, which is 96% of the inflow.",
+          "evidence_refs": [
+            "IND-5",
+            "TXN-003070"
+          ]
+        },
+        {
+          "statement": "Deterministic rule: up to EUR 60,040 moved in 30 days, against a declared monthly volume of EUR 16,000.",
+          "evidence_refs": [
+            "IND-4",
+            "PROFILE-3"
+          ]
+        },
+        {
+          "statement": "Deterministic rule: the outgoing payment went to AE, while the profile declares GB, DE and IT.",
+          "evidence_refs": [
+            "IND-7",
+            "PROFILE-4"
+          ]
+        },
+        {
+          "statement": "Deterministic rule: 17 transactions in one week, against a usual 1.8.",
+          "evidence_refs": [
+            "IND-1"
+          ]
+        },
+        {
+          "statement": "Statistical indicators: the week and the outgoing amount are both unusual compared with the customer's own history. This does not make them suspicious in themselves.",
+          "evidence_refs": [
+            "IND-2",
+            "IND-6"
+          ]
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "statement": "The incoming transfers continued through the night of 2026-11-24 to 2026-11-25 at fairly regular intervals.",
+          "evidence_refs": [
+            "TXN-003037",
+            "TXN-003038",
+            "TXN-003039",
+            "TXN-003040",
+            "TXN-003041"
+          ]
+        },
+        {
+          "statement": "All 14 incoming transfers carry only the word \"Payment\", while the customer's ordinary receipts in this file quote an invoice number.",
+          "evidence_refs": [
+            "TXN-003037",
+            "TXN-003067",
+            "TXN-003013"
+          ]
+        },
+        {
+          "statement": "The outgoing payment of EUR 46,900 with the reference \"Goods settlement\" was booked a few hours after the last incoming transfer.",
+          "evidence_refs": [
+            "TXN-003067",
+            "TXN-003070"
+          ]
+        },
+        {
+          "statement": "The attached invoice, dated 2026-11-20, shows 1,340 ceramic lamps for EUR 46,900. The amount matches the outgoing payment and the goods fit the declared homeware activity.",
+          "evidence_refs": [
+            "DOC-1",
+            "TXN-003070",
+            "PROFILE-1"
+          ]
+        }
+      ],
+      "possible_legitimate_explanations": [
+        {
+          "statement": "The customer may have collected prepayments from trade buyers to finance one large order.",
+          "how_to_verify": "Match each incoming transfer with a customer order or a sales invoice."
+        },
+        {
+          "statement": "The customer may have started buying from a new supplier abroad.",
+          "how_to_verify": "Obtain the supply contract and the shipping or customs documents for the lamps."
+        }
+      ],
+      "missing_information": [
+        {
+          "item": "Identity of the 14 senders and their relationship with the customer",
+          "why_it_matters": "The invoice explains the outgoing payment only. The origin of the funds remains unexplained."
+        },
+        {
+          "item": "Proof that the goods exist and were delivered",
+          "why_it_matters": "The invoice itself says that no delivery note is attached."
+        },
+        {
+          "item": "Identity and ownership of the beneficiary in AE",
+          "why_it_matters": "The file contains only a masked account number and a seller name on an unverified invoice."
+        }
+      ],
+      "suggested_checks": [
+        {
+          "check": "Look for links between the 14 senders, such as a shared address, device or account opening period.",
+          "reason": "Similar amounts at regular intervals can have one common origin."
+        },
+        {
+          "check": "Ask the customer for the sales documents behind the incoming payments.",
+          "reason": "This is the quickest way to test the prepayment hypothesis."
+        },
+        {
+          "check": "Verify the invoice with the seller and request the shipping documents.",
+          "reason": "The invoice was supplied as a document and has not been authenticated."
+        },
+        {
+          "check": "Review the declared monthly volume and expected countries with the customer.",
+          "reason": "Both differ from the observed activity."
+        }
+      ],
+      "uncertainty": {
+        "level": "medium",
+        "reasons": [
+          "The transaction pattern is well documented, but its purpose is not.",
+          "The only supporting document has not been verified and covers one side of the flow."
+        ]
+      },
+      "suggested_next_step": "request_information"
+    }
+  },
+  "transactions": [
+    {
+      "transaction_id": "TXN-003000",
+      "booked_at": "2026-11-21T18:31:43",
+      "amount": 2866.25,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-31068759",
+      "beneficiary_account": "GB-DEMO-99108169",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Supplier invoice 8241",
+      "raw_sha256": "f4cd5365f96499bb64b21e540133c0a1f2acd4cd515e0eb5e70a6a30df7ca855"
+    },
+    {
+      "transaction_id": "TXN-003013",
+      "booked_at": "2026-11-23T08:49:51",
+      "amount": 2521.31,
+      "currency": "EUR",
+      "sender_account": "DE-DEMO-91738222",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "DE",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Invoice payment 7414",
+      "raw_sha256": "a432de57344b735787448a47ec003da26e5bd2554eca84e74182c9ac4a15093e"
+    },
+    {
+      "transaction_id": "TXN-003037",
+      "booked_at": "2026-11-24T21:10:00",
+      "amount": 3460.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-70813284",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "ac8d85e23a74b07604f5c3df68619ce686c3ac785f22603cd9c90ef63a57f305"
+    },
+    {
+      "transaction_id": "TXN-003038",
+      "booked_at": "2026-11-24T23:46:00",
+      "amount": 3520.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-82139224",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "49ce684ac52507ff9ff2fa8398b00b69c2269202ffea0e974abaa1d48a482efe"
+    },
+    {
+      "transaction_id": "TXN-003039",
+      "booked_at": "2026-11-25T02:22:00",
+      "amount": 3390.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-51194280",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "1a70485821e5a52a13868c469e1e0bac4c4d48cb6d8cbab53fe5a3b609b83fce"
+    },
+    {
+      "transaction_id": "TXN-003040",
+      "booked_at": "2026-11-25T04:52:00",
+      "amount": 3580.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-74874493",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "04b55b23e545c5e57dd282ac00fd6fd03159b191a772376da94c18b49527216a"
+    },
+    {
+      "transaction_id": "TXN-003041",
+      "booked_at": "2026-11-25T07:14:00",
+      "amount": 3515.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-31741211",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "296f296f962334d1a8941a86f84ac893e47c53247880158087f8426c455451f4"
+    },
+    {
+      "transaction_id": "TXN-003047",
+      "booked_at": "2026-11-25T09:50:00",
+      "amount": 3215.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-55898448",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "df1f806d8b6960d7ce3006a2103ad3a1038418cce5bd56c805e4030c94fe5488"
+    },
+    {
+      "transaction_id": "TXN-003053",
+      "booked_at": "2026-11-25T12:08:00",
+      "amount": 3535.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-52812863",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "6e5cbae50f32b89a355b0f93fa9fa22b5b57a60b5f3d98ca688d17ddfbb6d4a2"
+    },
+    {
+      "transaction_id": "TXN-003055",
+      "booked_at": "2026-11-25T14:10:00",
+      "amount": 3535.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-16666627",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "c6bcac89c25cc74d31086c72d705db63993aa1c114918c7ab22394903c1db2c8"
+    },
+    {
+      "transaction_id": "TXN-003059",
+      "booked_at": "2026-11-25T16:30:00",
+      "amount": 3575.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-68274363",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "c83f57a673f2a5a02343f2e0160bae632515f148908e908a46cbc24f68b3553f"
+    },
+    {
+      "transaction_id": "TXN-003062",
+      "booked_at": "2026-11-25T18:31:00",
+      "amount": 3500.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-31070265",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "8c4baade0fe993070319c82d4c08fd8d5813b19158383a2380fd921986a6fd44"
+    },
+    {
+      "transaction_id": "TXN-003064",
+      "booked_at": "2026-11-25T20:32:00",
+      "amount": 3570.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-94847031",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "e92fe5979a58c586faa0571289ecb57e15fafcfb1caf9aa07ef36d17b1ac0ab3"
+    },
+    {
+      "transaction_id": "TXN-003065",
+      "booked_at": "2026-11-25T22:32:00",
+      "amount": 3565.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-37003413",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "f074c274160e76f3eb3acbbf073252305584833ba67a26dbe253a1639a098904"
+    },
+    {
+      "transaction_id": "TXN-003066",
+      "booked_at": "2026-11-26T00:51:00",
+      "amount": 3450.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-99005377",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "f40cdfbf8708562f273067d2663c0964d5b52258cfdd73c03ec6b09c7ef28d51"
+    },
+    {
+      "transaction_id": "TXN-003067",
+      "booked_at": "2026-11-26T03:29:00",
+      "amount": 3340.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-18299093",
+      "beneficiary_account": "GB-DEMO-31068759",
+      "origin_country": "GB",
+      "destination_country": "GB",
+      "transaction_type": "transfer",
+      "description": "Payment",
+      "raw_sha256": "c439f270dbd49fa5af76635a6d00333c2849b6d325270096d863addce74a703d"
+    },
+    {
+      "transaction_id": "TXN-003070",
+      "booked_at": "2026-11-26T10:42:00",
+      "amount": 46900.0,
+      "currency": "EUR",
+      "sender_account": "GB-DEMO-31068759",
+      "beneficiary_account": "AE-DEMO-12082482",
+      "origin_country": "GB",
+      "destination_country": "AE",
+      "transaction_type": "transfer",
+      "description": "Goods settlement",
+      "raw_sha256": "f1fb08adb4b084a7012dab8a7d3f14cef73528b59fc0ba951583bffc7233e8ba"
+    }
+  ],
+  "documents": [
+    {
+      "filename": "sample_invoice.pdf",
+      "sha256": "b0b04a5e8dda7986c0ac3b41651f95c5873f876f529f30aa3ab0c6efb9e60525",
+      "pages": 1,
+      "uploaded_by": "analyst",
+      "created_at": "2026-12-25T00:38:12+00:00"
+    }
+  ],
+  "decisions": [
+    {
+      "action": "request_information",
+      "from_status": "Open",
+      "to_status": "Information requested",
+      "rationale": "The invoice explains the payment to AE but not the 14 incoming transfers. Sales documents and sender identities requested from the customer.",
+      "username": "analyst",
+      "role": "analyst",
+      "created_at": "2026-12-25T00:38:12+00:00",
+      "decision": "Request more information"
+    }
+  ]
+}

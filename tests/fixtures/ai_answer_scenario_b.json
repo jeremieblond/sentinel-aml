@@ -1,0 +1,34 @@
+{
+ "summary": "Between 2026-11-24 and 2026-11-26, the customer received 14 domestic transfers of similar size, EUR 48,750 in total, from 14 different counterparties. On 2026-11-26, EUR 46,900 was sent to a beneficiary in AE, a country that is not declared in the profile. An invoice for the same amount is attached, but it has not been verified and says that no delivery note is attached. It does not explain where the 14 incoming payments came from.",
+ "why_generated": [
+  {"statement": "Deterministic rule: 14 incoming transactions between EUR 3,215 and EUR 3,580 arrived within the 48-hour window, each below the illustrative review threshold of EUR 10,000.", "evidence_refs": ["IND-3"]},
+  {"statement": "Deterministic rule: EUR 46,900 left the account shortly after EUR 48,750 came in, which is 96% of the inflow.", "evidence_refs": ["IND-5", "TXN-003070"]},
+  {"statement": "Deterministic rule: up to EUR 60,040 moved in 30 days, against a declared monthly volume of EUR 16,000.", "evidence_refs": ["IND-4", "PROFILE-3"]},
+  {"statement": "Deterministic rule: the outgoing payment went to AE, while the profile declares GB, DE and IT.", "evidence_refs": ["IND-7", "PROFILE-4"]},
+  {"statement": "Deterministic rule: 17 transactions in one week, against a usual 1.8.", "evidence_refs": ["IND-1"]},
+  {"statement": "Statistical indicators: the week and the outgoing amount are both unusual compared with the customer's own history. This does not make them suspicious in themselves.", "evidence_refs": ["IND-2", "IND-6"]}
+ ],
+ "supporting_evidence": [
+  {"statement": "The incoming transfers continued through the night of 2026-11-24 to 2026-11-25 at fairly regular intervals.", "evidence_refs": ["TXN-003037", "TXN-003038", "TXN-003039", "TXN-003040", "TXN-003041"]},
+  {"statement": "All 14 incoming transfers carry only the word \"Payment\", while the customer's ordinary receipts in this file quote an invoice number.", "evidence_refs": ["TXN-003037", "TXN-003067", "TXN-003013"]},
+  {"statement": "The outgoing payment of EUR 46,900 with the reference \"Goods settlement\" was booked a few hours after the last incoming transfer.", "evidence_refs": ["TXN-003067", "TXN-003070"]},
+  {"statement": "The attached invoice, dated 2026-11-20, shows 1,340 ceramic lamps for EUR 46,900. The amount matches the outgoing payment and the goods fit the declared homeware activity.", "evidence_refs": ["DOC-1", "TXN-003070", "PROFILE-1"]}
+ ],
+ "possible_legitimate_explanations": [
+  {"statement": "The customer may have collected prepayments from trade buyers to finance one large order.", "how_to_verify": "Match each incoming transfer with a customer order or a sales invoice."},
+  {"statement": "The customer may have started buying from a new supplier abroad.", "how_to_verify": "Obtain the supply contract and the shipping or customs documents for the lamps."}
+ ],
+ "missing_information": [
+  {"item": "Identity of the 14 senders and their relationship with the customer", "why_it_matters": "The invoice explains the outgoing payment only. The origin of the funds remains unexplained."},
+  {"item": "Proof that the goods exist and were delivered", "why_it_matters": "The invoice itself says that no delivery note is attached."},
+  {"item": "Identity and ownership of the beneficiary in AE", "why_it_matters": "The file contains only a masked account number and a seller name on an unverified invoice."}
+ ],
+ "suggested_checks": [
+  {"check": "Look for links between the 14 senders, such as a shared address, device or account opening period.", "reason": "Similar amounts at regular intervals can have one common origin."},
+  {"check": "Ask the customer for the sales documents behind the incoming payments.", "reason": "This is the quickest way to test the prepayment hypothesis."},
+  {"check": "Verify the invoice with the seller and request the shipping documents.", "reason": "The invoice was supplied as a document and has not been authenticated."},
+  {"check": "Review the declared monthly volume and expected countries with the customer.", "reason": "Both differ from the observed activity."}
+ ],
+ "uncertainty": {"level": "medium", "reasons": ["The transaction pattern is well documented, but its purpose is not.", "The only supporting document has not been verified and covers one side of the flow."]},
+ "suggested_next_step": "request_information"
+}

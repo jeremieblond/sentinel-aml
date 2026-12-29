@@ -1,0 +1,3 @@
+customer_id,name,customer_type,segment,country,accounts,account_currency,activity,source_of_funds,expected_monthly_volume_eur,expected_countries,kyc_last_review
+C-2001,Bluefin Kiosk,Company,Small business,FR,FR-DEMO-25172980,EUR,Newsagent,Business revenue,9000,FR,2026-03-12
+C-2002,Tidewater Models,Company,Small business,NL,NL-DEMO-52819925,EUR,Model kits retail,Business revenue,11000,NL;BE,2026-05-06

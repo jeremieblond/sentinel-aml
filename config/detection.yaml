@@ -1,0 +1,103 @@
+# =============================================================================
+# SENTINEL AML V2 - detection and scoring configuration
+#
+# EVERY VALUE HERE IS ILLUSTRATIVE. None of them comes from a law, a regulator
+# or a bank. A real institution must calibrate, validate and approve its own.
+#
+# This file holds the defaults. An administrator can change the numbers from the
+# "Detection rules" page; changes are validated, versioned and audited.
+# =============================================================================
+
+rules:                       # deterministic rules: same data in, same hits out
+  structuring:
+    enabled: true
+    points: 40               # maximum contribution to the risk score
+    window_hours: 48
+    review_threshold_eur: 10000    # illustrative internal review threshold
+    near_threshold_ratio: 0.8      # "just below" = between 80% and 100% of it
+    near_threshold_min_count: 3
+    smurfing_min_count: 8          # many similar small transfers...
+    smurfing_min_counterparties: 5 # ...from several different counterparties
+    smurfing_max_variation: 0.25   # max distance from the median amount (0.25 = 25%)
+  rapid_movement:
+    enabled: true
+    points: 25
+    window_hours: 48
+    min_inflow_eur: 15000
+    outflow_ratio: 0.8             # share of the inflow sent on within the window
+  cross_border:
+    enabled: true
+    points: 15
+    lookback_days: 30              # countries first seen in this period are "new"
+    min_amount_eur: 5000
+  dormant_reactivation:
+    enabled: true
+    points: 30
+    inactivity_days: 180
+    activity_window_days: 7
+    min_amount_eur: 10000
+  frequency:
+    enabled: true
+    points: 10
+    window_days: 7
+    min_count: 12
+    baseline_multiple: 3.0
+  profile_mismatch:
+    enabled: true
+    points: 20
+    window_days: 30
+    volume_multiple: 2.0           # observed volume / declared monthly volume
+  new_beneficiaries:
+    enabled: true
+    points: 15
+    window_days: 7
+    min_new_beneficiaries: 3
+    min_total_eur: 5000
+    min_history_days: 30
+
+statistics:                  # statistical indicators: "unusual", never "suspicious"
+  max_total_points: 15             # all statistical indicators together
+  amount_outlier:
+    enabled: true
+    points: 8
+    min_history: 15
+    robust_z: 4.5
+    min_amount_eur: 2000
+  weekly_volume_outlier:
+    enabled: true
+    points: 8
+    min_weeks: 12
+    robust_z: 5.0
+    min_amount_eur: 5000
+  peer_group_outlier:
+    enabled: true
+    points: 6
+    min_peers: 6
+    robust_z: 4.5
+
+context:                     # added only when at least one indicator above fired,
+  incomplete_profile_points: 10    # except instruction-like text, which alerts alone
+  text_integrity_points: 15
+
+scoring:
+  high_from: 70
+  medium_from: 35
+
+evidence:                    # when the file is too thin, a human must take it up
+  insufficient_missing_fields: 3   # missing key profile fields => "insufficient"
+
+alerting:
+  merge_gap_days: 7                # indicators closer than this form one alert
+
+workflow:
+  second_person_for_high_risk: true          # a High alert needs two people to close
+  second_person_when_insufficient: true      # same when evidence is insufficient
+
+fx_to_eur:                   # fixed illustrative rates, not market data
+  EUR: 1.0
+  USD: 0.90
+  GBP: 1.15
+  CHF: 1.05
+  SGD: 0.68
+  HKD: 0.115
+  AED: 0.245

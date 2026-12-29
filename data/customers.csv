@@ -1,0 +1,40 @@
+customer_id,name,customer_type,segment,country,accounts,account_currency,activity,source_of_funds,expected_monthly_volume_eur,expected_countries,kyc_last_review
+C-3001,Amelie Dorval,Individual,Private client,DE,DE-DEMO-56872410,EUR,Employee,Salary,3900.0,DE,2024-06-15
+C-3002,Bastien Corvin,Individual,Private client,DE,DE-DEMO-43781195,EUR,Employee,Salary,2400.0,DE,2024-07-15
+C-3003,Clara Oswin,Individual,Private client,FR,FR-DEMO-38472108,EUR,Employee,Salary,5000.0,FR,2025-07-15
+C-3004,Dario Felten,Individual,Private client,NL,NL-DEMO-29295312,EUR,Employee,Salary,4200.0,NL,2025-03-15
+C-3005,Eva Lindqvist,Individual,Private client,BE,BE-DEMO-74205869,EUR,Employee,Salary,4100.0,BE,2025-09-15
+C-3006,Farid Lamont,Individual,Private client,FR,FR-DEMO-65089910,EUR,Employee,Salary,4200.0,FR,2026-05-15
+C-3007,Greta Holm,Individual,Private client,FR,FR-DEMO-84682933,EUR,Employee,Salary,2700.0,FR,2026-09-15
+C-3008,Hugo Perrin,Individual,Private client,NL,NL-DEMO-99571250,EUR,Employee,Salary,4100.0,NL,2025-06-15
+C-3009,Ines Valcourt,Individual,Private client,DE,DE-DEMO-57538181,EUR,Employee,Salary,4600.0,DE,2025-01-15
+C-3010,Jonas Reiter,Individual,Private client,NL,NL-DEMO-87328549,EUR,Employee,Salary,5000.0,NL,2026-07-15
+C-3011,Katja Brandt,Individual,Private client,FR,FR-DEMO-91304641,EUR,Employee,Salary,2600.0,FR,2026-07-15
+C-3012,Leo Maristan,Individual,Private client,NL,NL-DEMO-17953904,EUR,Employee,Salary,3000.0,NL,2024-01-15
+C-3013,Mila Osterman,Individual,Private client,DE,DE-DEMO-21281568,EUR,Employee,Salary,4800.0,DE,2025-03-15
+C-3014,Nils Aubry,Individual,Private client,FR,FR-DEMO-14049410,EUR,Employee,Salary,3500.0,FR,2025-01-15
+C-3015,Paula Resende,Individual,Private client,NL,NL-DEMO-97858763,EUR,Employee,Salary,4200.0,NL,2024-07-15
+C-3016,Quentin Vasseur,Individual,Private client,NL,NL-DEMO-89639724,EUR,Employee,Salary,3600.0,NL,2026-05-15
+C-4001,Atelier Boreal,Company,Small business,BE,BE-DEMO-62982002,EUR,Furniture workshop,Business revenue,14800.0,BE;FR;NL,2024-02-20
+C-4002,Brightwell Dental,Company,Small business,DE,DE-DEMO-48366215,EUR,Dental practice,Business revenue,19500.0,DE;ES;IT,2026-03-20
+C-4003,Calder & Finch,Company,Small business,FR,FR-DEMO-29082216,EUR,Architects,Business revenue,17900.0,FR;NL;IT,2024-07-20
+C-4004,Delmare Logistics,Company,Small business,DE,DE-DEMO-17370922,EUR,Freight broker,Business revenue,10800.0,DE;IT;ES,2024-05-20
+C-4005,Eastfold Printing,Company,Small business,GB,GB-DEMO-29727088,EUR,Printing,Business revenue,16300.0,GB;NL;DE,2025-07-20
+C-4006,Fermo Coffee,Company,Small business,FR,FR-DEMO-62321339,EUR,Coffee wholesale,Business revenue,19300.0,FR;DE;IT,2024-01-20
+C-4007,Granite Fitness,Company,Small business,NL,NL-DEMO-82479320,EUR,Sports club,Business revenue,13700.0,NL;DE;BE,2024-07-20
+C-4008,Hollis Garden,Company,Small business,NL,NL-DEMO-96243591,EUR,Landscaping,Business revenue,15500.0,NL;ES;FR,2025-03-20
+C-4009,Ivory Lane Books,Company,Small business,FR,FR-DEMO-72954687,EUR,Book retail,Business revenue,14600.0,FR;ES;DE,2025-07-20
+C-4010,Jasper Tools,Company,Small business,GB,GB-DEMO-75816440,EUR,Hardware retail,Business revenue,12200.0,GB;IT;ES,2026-02-20
+C-4011,Kestrel Optics,Company,Small business,NL,NL-DEMO-32543022,EUR,Optical equipment,Business revenue,14400.0,NL;BE;IT,2025-01-20
+C-4012,Lakeside Bakery,Company,Small business,GB,GB-DEMO-24613241,EUR,Bakery,Business revenue,21400.0,GB;NL;FR,2024-07-20
+C-4013,Meridian Textiles,Company,Small business,DE,DE-DEMO-49174217,EUR,Textile import,Business revenue,19100.0,DE;IT;FR,2025-05-20
+C-4014,Nordhavn Marine,Company,Small business,GB,GB-DEMO-94879152,EUR,Boat maintenance,Business revenue,21700.0,GB;BE;DE,2026-07-20
+C-4015,Oakrow Legal,Company,Small business,NL,NL-DEMO-70265888,EUR,Law office,Business revenue,14300.0,NL;ES;FR,2025-08-20
+C-4016,Pinnacle Roofing,Company,Small business,GB,GB-DEMO-28826449,EUR,Construction,Business revenue,12100.0,GB;ES;BE,2025-05-20
+C-1001,Lumen Design Studio,Company,Small business,DE,DE-DEMO-64785833,EUR,Design agency,Business revenue,14000,DE;FR,2026-02-10
+C-1002,Northstar Imports Ltd,Company,Small business,GB,GB-DEMO-31068759,EUR,Import and export of homeware,Business revenue,16000,GB;DE;IT,2025-11-04
+C-1003,Orion Bay Holdings,Company,,,NL-DEMO-82256893,EUR,,,,,
+C-1004,Velmora Consulting,Company,Small business,FR,FR-DEMO-64896173,EUR,Business consulting,Business revenue,12000,FR;BE,2025-09-18
+C-1005,Elena Martin,Individual,Private client,FR,FR-DEMO-82899818,EUR,Independent consultant,Consulting fees,6500,FR,2026-01-22
+C-1006,Cedar Peak Trading,Company,Small business,NL,NL-DEMO-52688713,EUR,Trading company,Business revenue,20000,NL;DE,
+C-1007,Harbour Lane Foods,Company,Small business,BE,BE-DEMO-70134257,EUR,Restaurant,Business revenue,15000,BE;FR,2025-10-30
